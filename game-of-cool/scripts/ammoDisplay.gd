@@ -1,6 +1,6 @@
 extends Label
 
-@onready var eW = $"../../Player/equippedWeapon" #eW is short for 'equippedWeapon'. It was too long and annoying to read so i shortened it.
+@onready var eW: RayCast2D = $"../../Player/equippedWeapon"
 
 func _ready() -> void:
 	print("Weapon node: ", eW)

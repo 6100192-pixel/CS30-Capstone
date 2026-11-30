@@ -1,21 +1,29 @@
 extends CharacterBody2D
 
-@onready var player: CharacterBody2D = $"../Player"
-@onready var equipped_weapon: Raycast2D = $"Player/equippedWeapon"
-
+@export var blood: Node
+@export var progress_bar: ProgressBar
 
 var maxHealth = 50
 var health = maxHealth
+var detectHealthChange = health
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	visible = true
+	blood.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if equipped_weapon.get_collider() == self:
-		health -= equipped_weapon.damage
-		if health < 0:
-			visible = false
+	if blood.self_modulate.a >= 0:
+		blood.self_modulate.a -= 25
+	else:
+		blood.visible = false
+	if detectHealthChange != health:
+		detectHealthChange = health
+		blood.visible = true
+		blood.self_modulate.a = 255
+	if health < 0:
+		blood.visible = true
+		blood.self_modulate.a = 255
+	progress_bar.value = health

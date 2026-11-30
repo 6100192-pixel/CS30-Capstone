@@ -12,8 +12,16 @@
 [ext_resource type="Script" uid="uid://gm75ahdrp7gr" path="res://scripts/ammoDisplay.gd" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://bsya3rmm4emu8" path="res://assets/ouchywawa.jpg" id="6_trtic"]
 [ext_resource type="FontFile" uid="uid://codlqwyuxfcu7" path="res://assets/Saira/Saira-VariableFont_wdth,wght.ttf" id="6_u5sy4"]
-[ext_resource type="AudioStream" uid="uid://b3j2uc2doaikj" path="res://assets/Ed Sheeran - Shape of You (Lyrics) 4.mp3" id="7_kvuet"]
+[ext_resource type="AudioStream" uid="uid://dr8uvv6uvx1ct" path="res://assets/Stridsfordon 9040_56 (Bonus).mp3" id="7_trtic"]
 [ext_resource type="Script" uid="uid://mmu7864nbnp1" path="res://scripts/healthBar.gd" id="9_0tnpc"]
+[ext_resource type="Script" uid="uid://7bx3tq3uosvq" path="res://scripts/gunHandler.gd" id="10_37s47"]
+[ext_resource type="AudioStream" uid="uid://yjf0vwc4xoi8" path="res://assets/Item_handgun_fire1.wav.mp3" id="11_bt5mj"]
+[ext_resource type="AudioStream" uid="uid://c6awn0ebq8knp" path="res://assets/Item_handgun_fire2.wav.mp3" id="12_e1j6l"]
+[ext_resource type="AudioStream" uid="uid://5paa3d7wq4dj" path="res://assets/Item_handgun_fire3.wav.mp3" id="13_pl11u"]
+[ext_resource type="AudioStream" uid="uid://dqgqunyhce1oa" path="res://assets/Item_handgun_rack.wav.mp3" id="14_bhx41"]
+[ext_resource type="AudioStream" uid="uid://6yo1t2n1smgi" path="res://assets/Item_handgun_reload_onehand.wav.mp3" id="15_qnb83"]
+[ext_resource type="AudioStream" uid="uid://ctf8axmu8slo8" path="res://assets/item_handgun_empty.mp3" id="16_sww3w"]
+[ext_resource type="Texture2D" uid="uid://c4a0qb1yckkys" path="res://assets/smallFlash.png" id="17_suyxu"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mljij"]
 normal = Vector2(1, 0)
@@ -91,7 +99,7 @@ scale = Vector2(0.20189701, 0.25362316)
 texture = ExtResource("6_trtic")
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=825431690 node_paths=PackedStringArray("player")]
-stream = ExtResource("7_kvuet")
+stream = ExtResource("7_trtic")
 volume_db = -10.0
 pitch_scale = 0.7
 parameters/looping = true
@@ -101,6 +109,53 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=1133249345 instance=ExtResource("1_uwrxv")]
 z_index = 1
 position = Vector2(1022, 329)
+
+[node name="equippedWeapon" type="RayCast2D" parent="Player" unique_id=1803435760 node_paths=PackedStringArray("raycast", "tracer", "muzzleflash")]
+target_position = Vector2(2000, 0)
+script = ExtResource("10_37s47")
+raycast = NodePath(".")
+tracer = NodePath("render")
+muzzleflash = NodePath("muzzleFlash")
+
+[node name="gunFire1" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=310712686]
+stream = ExtResource("11_bt5mj")
+volume_db = 8.0
+
+[node name="gunFire2" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1861955056]
+stream = ExtResource("12_e1j6l")
+volume_db = 8.0
+
+[node name="gunFire3" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=434694893]
+stream = ExtResource("13_pl11u")
+volume_db = 8.0
+
+[node name="gunEquip" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=221822265]
+stream = ExtResource("14_bhx41")
+volume_db = 8.0
+
+[node name="gunReload" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=2073574924]
+stream = ExtResource("15_qnb83")
+volume_db = 8.0
+
+[node name="gunDryfire" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=464766414]
+stream = ExtResource("16_sww3w")
+volume_db = 15.0
+
+[node name="render" type="Line2D" parent="Player/equippedWeapon" unique_id=1326481255]
+points = PackedVector2Array(40, 1, 0, 0)
+width = 4.0
+default_color = Color(1, 1, 0, 0.60784316)
+
+[node name="reloadTimer" type="Timer" parent="Player/equippedWeapon" unique_id=463036058]
+wait_time = 2.3
+one_shot = true
+
+[node name="muzzleFlash" type="Sprite2D" parent="Player/equippedWeapon" unique_id=1064429564]
+self_modulate = Color(1, 1, 1, 0.7607843)
+position = Vector2(51, 2)
+rotation = -1.5707964
+scale = Vector2(0.339, 0.339)
+texture = ExtResource("17_suyxu")
 
 [node name="Nightbound" parent="." unique_id=623897614 instance=ExtResource("1_trtic")]
 z_index = 1
@@ -140,3 +195,5 @@ step = 0.0
 rounded = true
 script = ExtResource("9_0tnpc")
 player = NodePath("../../Player")
+
+[connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]

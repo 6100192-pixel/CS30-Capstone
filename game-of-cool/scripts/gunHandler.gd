@@ -30,6 +30,7 @@ func _input(event):
 				$gunFire3.play()
 			bulletsLeft -= 1
 			print("Shot fired! You shot" + str(get_collider()))
+			_damage_target(get_collider(), damage)
 		else:
 			$gunDryfire.play()
 			print("Gun is empty; Reload!")
@@ -63,3 +64,7 @@ func _on_reload_timer_timeout() -> void:
 		bulletsLeft = 12
 		spareBullets -= 12
 	canShoot = true
+
+func _damage_target(target, damage):
+	if "health" in target:
+		target.health -= damage
