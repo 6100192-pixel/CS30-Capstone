@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 	$AnimatedSprite2D.look_at(pathfindTarget.position)
 	$AnimatedSprite2D.rotation_degrees -= 90
 	if blood.self_modulate.a >= 0:
-		blood.self_modulate.a -= 25
+		blood.self_modulate.a -= 24
 	else:
 		blood.visible = false
 	if detectHealthChange != health:
