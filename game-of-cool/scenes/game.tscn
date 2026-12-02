@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://gm75ahdrp7gr" path="res://scripts/ammoDisplay.gd" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://bsya3rmm4emu8" path="res://assets/ouchywawa.jpg" id="6_trtic"]
 [ext_resource type="FontFile" uid="uid://codlqwyuxfcu7" path="res://assets/Saira/Saira-VariableFont_wdth,wght.ttf" id="6_u5sy4"]
-[ext_resource type="AudioStream" uid="uid://dr8uvv6uvx1ct" path="res://assets/Stridsfordon 9040_56 (Bonus).mp3" id="7_trtic"]
+[ext_resource type="AudioStream" uid="uid://b3j2uc2doaikj" path="res://assets/Ed Sheeran - Shape of You (Lyrics) 4.mp3" id="7_37s47"]
 [ext_resource type="Script" uid="uid://mmu7864nbnp1" path="res://scripts/healthBar.gd" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://7bx3tq3uosvq" path="res://scripts/gunHandler.gd" id="10_37s47"]
 [ext_resource type="AudioStream" uid="uid://yjf0vwc4xoi8" path="res://assets/Item_handgun_fire1.wav.mp3" id="11_bt5mj"]
@@ -99,7 +99,7 @@ scale = Vector2(0.20189701, 0.25362316)
 texture = ExtResource("6_trtic")
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=825431690 node_paths=PackedStringArray("player")]
-stream = ExtResource("7_trtic")
+stream = ExtResource("7_37s47")
 volume_db = -10.0
 pitch_scale = 0.7
 parameters/looping = true

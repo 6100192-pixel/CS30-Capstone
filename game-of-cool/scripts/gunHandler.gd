@@ -11,6 +11,8 @@ var magazineSize = 12
 var bulletsLeft = magazineSize
 var maxSpareBullets = 60
 var spareBullets = maxSpareBullets - magazineSize
+var spreadRange = 5
+var currentSpreadDeviation = 0
 var equippedGunName = "DCS MD95 10mm Service Pistol"
 
 func _input(event):
@@ -19,9 +21,7 @@ func _input(event):
 	if event.is_action_pressed("fire_gun") and canShoot:
 		if bulletsLeft > 0:
 			bulletShooted = true
-
 			var soundChoice = randi_range(1, 3)
-
 			if soundChoice == 1:
 				$gunFire1.play()
 			elif soundChoice == 2:
@@ -53,6 +53,7 @@ func _process(delta: float) -> void:
 	tracer.visible = bulletShooted
 	muzzleflash.visible = bulletShooted
 	bulletShooted = false
+	currentSpreadDeviation = randf_range(0 - spreadRange, spreadRange)
 
 func _on_reload_timer_timeout() -> void:
 	# Once the reload timer expires, let the player shoot again

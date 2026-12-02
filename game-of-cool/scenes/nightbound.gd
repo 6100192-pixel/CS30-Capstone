@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var blood: Node
 @export var progress_bar: ProgressBar
 
-var maxHealth = 50
+var maxHealth = 200
 var health = maxHealth
 var detectHealthChange = health
 
