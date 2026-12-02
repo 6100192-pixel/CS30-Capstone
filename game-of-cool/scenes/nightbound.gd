@@ -16,7 +16,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if blood.self_modulate.a >= 0:
-		blood.self_modulate.a -= 25
+		blood.self_modulate.a -= 24
 	else:
 		blood.visible = false
 	if detectHealthChange != health:
