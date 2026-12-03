@@ -11,7 +11,6 @@ var detectHealthChange = health
 
 func _ready() -> void:
 	visible = true
-	blood.visible = false
 	$NavigationAgent2D.target_position = pathfindTarget.global_position
 
 
@@ -28,15 +27,7 @@ func _on_timer_timeout() -> void:
 func _process(delta: float) -> void:
 	$AnimatedSprite2D.look_at(pathfindTarget.position)
 	$AnimatedSprite2D.rotation_degrees -= 90
-	if blood.self_modulate.a >= 0:
-		blood.self_modulate.a -= 24
-	else:
-		blood.visible = false
 	if detectHealthChange != health:
 		detectHealthChange = health
-		blood.visible = true
-		blood.self_modulate.a = 255
-	if health < 0:
-		blood.visible = true
-		blood.self_modulate.a = 255
+		blood.restart()
 	progress_bar.value = health
