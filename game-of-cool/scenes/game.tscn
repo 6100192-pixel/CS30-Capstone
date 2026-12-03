@@ -67,7 +67,10 @@ shape = SubResource("WorldBoundaryShape2D_mljij")
 [node name="LevelGeometry" type="StaticBody2D" parent="." unique_id=1288971853]
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="LevelGeometry" unique_id=1881356937]
-vertices = PackedVector2Array(432, 185, 724, 179, 733, 472, 436, 464)
+position = Vector2(581, 327)
+radius = 196.26
+vertices = PackedVector2Array(-133, -137, 129, -135, 133, 131, -129, 129)
+affect_navigation_mesh = true
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="LevelGeometry" unique_id=552855392]
 navigation_polygon = SubResource("NavigationPolygon_gjp5x")
@@ -174,6 +177,7 @@ position = Vector2(573, 107)
 pathfindTarget = NodePath("../Player")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound" unique_id=973157827]
+debug_enabled = true
 
 [node name="Timer" type="Timer" parent="Nightbound" unique_id=597715289]
 one_shot = true
