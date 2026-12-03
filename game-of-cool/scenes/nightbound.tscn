@@ -42,11 +42,14 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_g2els"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [node name="Nightbound" type="CharacterBody2D" unique_id=623897614 node_paths=PackedStringArray("blood", "progress_bar")]
 rotation = -1.5707964
 scale = Vector2(0.515, 0.515)
 script = ExtResource("1_xlarr")
-blood = NodePath("BloodDecal")
+blood = NodePath("singlesplat")
 progress_bar = NodePath("ProgressBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698500057]
@@ -75,3 +78,25 @@ offset_transform_rotation = 1.5707964
 max_value = 50.0
 value = 50.0
 show_percentage = false
+
+[node name="singlesplat" type="CPUParticles2D" parent="." unique_id=1834267514]
+emitting = false
+texture = ExtResource("3_j0sx4")
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 603.96
+initial_velocity_max = 651.95
+linear_accel_min = -1000.0
+linear_accel_max = -1000.0
+damping_min = 100.0
+damping_max = 100.0
+angle_min = -720.0
+angle_max = 2712.8
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+color = Color(1, 0, 0, 0.48235294)
+color_ramp = SubResource("Gradient_g2els")
