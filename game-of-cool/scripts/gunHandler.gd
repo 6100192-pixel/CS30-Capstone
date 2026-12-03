@@ -19,9 +19,7 @@ func _input(event):
 	if event.is_action_pressed("fire_gun") and canShoot:
 		if bulletsLeft > 0:
 			bulletShooted = true
-
 			var soundChoice = randi_range(1, 3)
-
 			if soundChoice == 1:
 				$gunFire1.play()
 			elif soundChoice == 2:
