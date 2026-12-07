@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var blood: Node
 @export var bigBlood: Node
 @export var progress_bar: ProgressBar
+@export var pathfindTarget: Node
 
 const MOVEMENTSPEED = 8000
 var maxHealth = 200
