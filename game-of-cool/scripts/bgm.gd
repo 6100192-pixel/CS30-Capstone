@@ -2,10 +2,11 @@ extends AudioStreamPlayer
 
 @export var player: Node
 
-func _ready() -> void: # starts the music
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
 	playing = true
 
-func _process(delta: float) -> void: # pitch music up or down based on player health
+func _process(delta: float) -> void:
 	if player.healthPercentage < 50:
 		pitch_scale = 0.7 + (player.healthPercentage / 100)
 	else:

@@ -64,9 +64,6 @@ position = Vector2(1152, 648)
 rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_mljij")
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="WorldBorders" unique_id=1325485297]
-navigation_polygon = SubResource("NavigationPolygon_37s47")
-
 [node name="LevelGeometry" type="StaticBody2D" parent="." unique_id=1288971853]
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="LevelGeometry" unique_id=1881356937]
@@ -183,7 +180,6 @@ pathfindTarget = NodePath("../Player")
 debug_enabled = true
 
 [node name="Timer" type="Timer" parent="Nightbound" unique_id=597715289]
-wait_time = 0.2
 one_shot = true
 autostart = true
 
