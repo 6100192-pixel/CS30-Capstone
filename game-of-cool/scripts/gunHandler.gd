@@ -40,7 +40,6 @@ func _input(event):
 			print("Reloading!")
 
 func _process(delta: float) -> void:
-	# draws the bullets tracer. tbh this is held together with duct tape and prayers but we ball
 	tracer.clear_points()
 
 	tracer.add_point(Vector2(40, 0))
@@ -54,7 +53,7 @@ func _process(delta: float) -> void:
 	bulletShooted = false
 
 func _on_reload_timer_timeout() -> void:
-	# Once the reload timer expires, let the player shoot again. also update bullet counters
+	# Once the reload timer expires, let the player shoot again
 	spareBullets += bulletsLeft
 	if spareBullets < 12:
 		bulletsLeft = spareBullets
@@ -64,6 +63,6 @@ func _on_reload_timer_timeout() -> void:
 		spareBullets -= 12
 	canShoot = true
 
-func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
+func _damage_target(target, damage):
 	if "health" in target:
-		target.health -= dmg
+		target.health -= damage
