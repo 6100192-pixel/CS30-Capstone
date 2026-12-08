@@ -7,7 +7,7 @@ extends CharacterBody2D
 @export var pathfindTarget: Node
 
 const MOVEMENTSPEED = 8000
-var maxHealth = 200
+var maxHealth = 50
 var health = maxHealth
 var detectHealthChange = health
 var isDead = false
@@ -15,6 +15,7 @@ var isDead = false
 func _ready() -> void: # make enemy visible and target player to chase
 	visible = true
 	$NavigationAgent2D.target_position = pathfindTarget.global_position
+	$HealthBar.max_value = maxHealth
 
 func _physics_process(delta: float) -> void: # get direction of next pathfind point and walk to it
 	if not $NavigationAgent2D.is_target_reached() and not isDead:
@@ -34,8 +35,10 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 	if detectHealthChange != health: # spawn blood effects on hit
 		detectHealthChange = health
 		blood.restart()
-	if health <= 0 and not isDead: # spawn larger blood effect and disable enemy
+	if health <= 0 and not isDead: # for running exactly once, when it runs out of health
 		isDead = true
 		$CollisionShape2D.disabled = true
 		bigBlood.restart()
+	if isDead: # for things that need to run perpetually when the nightbound is dead, mostly visual
+		pass
 	progress_bar.value = health #helth bar :D

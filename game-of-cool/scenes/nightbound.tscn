@@ -50,7 +50,7 @@ scale = Vector2(0.515, 0.515)
 script = ExtResource("1_xlarr")
 blood = NodePath("singlesplat")
 bigBlood = NodePath("deathsplat")
-progress_bar = NodePath("ProgressBar")
+progress_bar = NodePath("HealthBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698500057]
 z_index = 9
@@ -66,7 +66,7 @@ self_modulate = Color(1, 1, 1, 0)
 position = Vector2(3.3950596e-07, -7.7669907)
 texture = ExtResource("3_j0sx4")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2039468257]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=2039468257]
 self_modulate = Color(1, 0, 0, 1)
 offset_left = -11.650436
 offset_top = 209.70876
