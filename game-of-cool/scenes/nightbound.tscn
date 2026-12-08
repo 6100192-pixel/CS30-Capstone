@@ -45,6 +45,10 @@ animations = [{
 [sub_resource type="Gradient" id="Gradient_g2els"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tnrqc"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
 [node name="Nightbound" type="CharacterBody2D" unique_id=623897614 node_paths=PackedStringArray("blood", "bigBlood", "progress_bar")]
 scale = Vector2(0.515, 0.515)
 script = ExtResource("1_xlarr")
@@ -125,3 +129,6 @@ color = Color(1, 0, 0, 0.48235294)
 color_ramp = SubResource("Gradient_g2els")
 
 [node name="despawnTimer" type="Timer" parent="." unique_id=309337281]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=370279137]
+process_material = SubResource("ParticleProcessMaterial_tnrqc")
