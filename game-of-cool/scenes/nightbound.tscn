@@ -58,7 +58,7 @@ scale = Vector2(3, 3)
 shape = SubResource("CircleShape2D_gjp5x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=593536978]
-self_modulate = Color(1, 0.1882353, 1, 1)
+self_modulate = Color(1, 0.19607843, 1, 1)
 sprite_frames = SubResource("SpriteFrames_lpbta")
 
 [node name="BloodDecal" type="Sprite2D" parent="." unique_id=54132734]
@@ -124,4 +124,8 @@ scale_amount_max = 0.5
 color = Color(1, 0, 0, 0.48235294)
 color_ramp = SubResource("Gradient_g2els")
 
-[node name="despawnTimer" type="Timer" parent="." unique_id=309337281]
+[node name="respawnTimer" type="Timer" parent="." unique_id=309337281]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="respawnTimer" to="." method="_on_respawn_timer_timeout"]

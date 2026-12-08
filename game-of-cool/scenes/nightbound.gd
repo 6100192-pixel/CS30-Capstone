@@ -6,11 +6,12 @@ extends CharacterBody2D
 @export var progress_bar: ProgressBar
 @export var pathfindTarget: Node
 
-const MOVEMENTSPEED = 8000
+const MOVEMENTSPEED = 13000
 var maxHealth = 50
 var health = maxHealth
 var detectHealthChange = health
 var isDead = false
+var deathDuration = 0
 
 func _ready() -> void: # make enemy visible and target player to chase
 	visible = true
@@ -39,6 +40,22 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 		isDead = true
 		$CollisionShape2D.disabled = true
 		bigBlood.restart()
+		$respawnTimer.start()
 	if isDead: # for things that need to run perpetually when the nightbound is dead, mostly visual
-		pass
+		$ouchypad.canHit = false
+		deathDuration += 1
+		if deathDuration >= 70:
+			$AnimatedSprite2D.modulate.a -= 0.01
+			$HealthBar.modulate.a -= 0.01
 	progress_bar.value = health #helth bar :D
+
+
+func _on_respawn_timer_timeout() -> void:
+	global_position = Vector2(100, 100)
+	health = maxHealth
+	isDead = false
+	deathDuration = 0
+	$AnimatedSprite2D.modulate.a = 1
+	$Timer.start()
+	$CollisionShape2D.disabled = false
+	$HealthBar.modulate.a = 1
