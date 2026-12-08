@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://6yo1t2n1smgi" path="res://assets/Item_handgun_reload_onehand.wav.mp3" id="15_qnb83"]
 [ext_resource type="AudioStream" uid="uid://ctf8axmu8slo8" path="res://assets/item_handgun_empty.mp3" id="16_sww3w"]
 [ext_resource type="Texture2D" uid="uid://c4a0qb1yckkys" path="res://assets/smallFlash.png" id="17_suyxu"]
+[ext_resource type="Texture2D" uid="uid://csqd66enmkfg6" path="res://assets/largeFlash.png" id="23_bt5mj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mljij"]
 normal = Vector2(1, 0)
@@ -36,6 +37,18 @@ size = Vector2(266, 268.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mljij"]
 size = Vector2(148, 104)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tnrqc"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
 
 [node name="Game" type="Node2D" unique_id=2094005643]
 
@@ -221,6 +234,15 @@ step = 0.0
 rounded = true
 script = ExtResource("9_0tnpc")
 player = NodePath("../../Player")
+
+[node name="kablaw" type="GPUParticles2D" parent="." unique_id=1384201573]
+modulate = Color(0, 1, 0, 0.050980393)
+amount = 100
+texture = ExtResource("23_bt5mj")
+explosiveness = 1.0
+collision_base_size = 0.0
+trail_lifetime = 5.1
+process_material = SubResource("ParticleProcessMaterial_tnrqc")
 
 [connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="Nightbound/Timer" to="Nightbound" method="_on_timer_timeout"]
