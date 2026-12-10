@@ -59,3 +59,4 @@ func _on_respawn_timer_timeout() -> void:
 	$Timer.start()
 	$CollisionShape2D.disabled = false
 	$HealthBar.modulate.a = 1
+	$ouchypad.canHit = true

@@ -3,23 +3,21 @@ extends RayCast2D
 @export var raycast: Node
 @export var tracer: Node
 @export var muzzleflash: Node
+@export var player: Node
 
+var isEquipped = true
 var bulletShooted = false
 var canShoot = true
-var damage = 20
-var magazineSize = 12
-var bulletsLeft = magazineSize
-var maxSpareBullets = 60
-var spareBullets = maxSpareBullets - magazineSize
-var spreadRange = 5
-var currentSpreadDeviation = 0
-var equippedGunName = "DCS MD95 10mm Service Pistol"
+# STAT ORDER IS DAMAGE, MAX MAGAZINE SIZE, BULLETS REMAINING IN MAGAZINE, MAX SPARE AMMO, CURRENT SPARE AMMO, WEAPON NAME
+#                 0            1                  2                 3                  4               5
+var TenMMPistol = [20, 12, 12, 48, 48, "DCS MD95 10mm Service Pistol"]
+var equippedWeapon = TenMMPistol
 
 func _input(event):
 	# On left click, fire a bullet if the gun has one loaded, otherwise make a click
 	# On key R pressed, reload the gun for 2.3 seconds, during which the player cannot shoot
-	if event.is_action_pressed("fire_gun") and canShoot:
-		if bulletsLeft > 0:
+	if event.is_action_pressed("fire_gun") and canShoot and isEquipped:
+		if equippedWeapon[2] > 0:
 			bulletShooted = true
 			var soundChoice = randi_range(1, 3)
 			if soundChoice == 1:
@@ -28,18 +26,21 @@ func _input(event):
 				$gunFire2.play()
 			else:
 				$gunFire3.play()
-			bulletsLeft -= 1
+			equippedWeapon[2] -= 1
 			print("Shot fired! You shot" + str(get_collider()))
-			_damage_target(get_collider(), damage)
+			_damage_target(get_collider(), equippedWeapon[0])
 		else:
 			$gunDryfire.play()
 			print("Gun is empty; Reload!")
-	if event.is_action_pressed("reload_gun"):
-		if bulletsLeft != magazineSize and spareBullets > 0:
+	if event.is_action_pressed("reload_gun") and isEquipped:
+		if equippedWeapon[2] != equippedWeapon[1] and equippedWeapon[4] > 0 and canShoot:
 			canShoot = false
 			$gunReload.play()
 			$reloadTimer.start()
 			print("Reloading!")
+	if event.is_action_pressed("use_trauma_pad") and canShoot:
+		canShoot = false
+		$traumaPadUse.start()
 
 func _process(delta: float) -> void:
 	# draws the bullets tracer. tbh this is held together with duct tape and prayers but we ball
@@ -54,19 +55,24 @@ func _process(delta: float) -> void:
 	tracer.visible = bulletShooted
 	muzzleflash.visible = bulletShooted
 	bulletShooted = false
-	currentSpreadDeviation = randf_range(0 - spreadRange, spreadRange)
 
 func _on_reload_timer_timeout() -> void:
 	# Once the reload timer expires, let the player shoot again. also update bullet counters
-	spareBullets += bulletsLeft
-	if spareBullets < 12:
-		bulletsLeft = spareBullets
-		spareBullets = 0
+	equippedWeapon[4] += equippedWeapon[2]
+	if equippedWeapon[4] < 12:
+		equippedWeapon[2] = equippedWeapon[4]
+		equippedWeapon[4] = 0
 	else:
-		bulletsLeft = 12
-		spareBullets -= 12
+		equippedWeapon[2] = 12
+		equippedWeapon[4] -= 12
 	canShoot = true
 
 func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
 	if "health" in target:
 		target.health -= dmg
+
+
+func _on_trauma_pad_use_timeout() -> void:
+	canShoot = true
+	player.currentHealth += 15
+	

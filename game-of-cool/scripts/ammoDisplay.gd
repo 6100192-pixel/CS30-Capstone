@@ -7,6 +7,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if eW.canShoot:
-		text = str(eW.bulletsLeft) + "/" + str(eW.spareBullets) + "\n" + str(eW.equippedGunName)
+		text = str(eW.equippedWeapon[2]) + "/" + str(eW.equippedWeapon[4]) + "\n" + str(eW.equippedWeapon[5])
 	else:
-		text = "Reloading... \n" + str(eW.equippedGunName)
+		text = "Reloading... \n" + str(eW.equippedWeapon[5])

@@ -103,12 +103,13 @@ player = NodePath("../Player")
 z_index = 1
 position = Vector2(1022, 329)
 
-[node name="equippedWeapon" type="RayCast2D" parent="Player" unique_id=1803435760 node_paths=PackedStringArray("raycast", "tracer", "muzzleflash")]
+[node name="equippedWeapon" type="RayCast2D" parent="Player" unique_id=1803435760 node_paths=PackedStringArray("raycast", "tracer", "muzzleflash", "player")]
 target_position = Vector2(2000, 0)
 script = ExtResource("10_37s47")
 raycast = NodePath(".")
 tracer = NodePath("render")
 muzzleflash = NodePath("muzzleFlash")
+player = NodePath("..")
 
 [node name="gunFire1" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=310712686]
 stream = ExtResource("11_bt5mj")
@@ -143,6 +144,10 @@ default_color = Color(1, 1, 0, 0.60784316)
 wait_time = 2.3
 one_shot = true
 
+[node name="traumaPadUse" type="Timer" parent="Player/equippedWeapon" unique_id=1931735883]
+wait_time = 0.8
+one_shot = true
+
 [node name="muzzleFlash" type="Sprite2D" parent="Player/equippedWeapon" unique_id=1064429564]
 self_modulate = Color(1, 1, 1, 0.7607843)
 position = Vector2(51, 2)
@@ -173,6 +178,60 @@ one_shot = true
 debug_enabled = true
 
 [node name="Timer" type="Timer" parent="Nightbound" unique_id=597715289]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Nightbound2" parent="." unique_id=2084260878 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
+z_index = 1
+position = Vector2(356.00003, 51)
+pathfindTarget = NodePath("../Player")
+
+[node name="ouchypad" type="Area2D" parent="Nightbound2" unique_id=441587497 node_paths=PackedStringArray("player")]
+position = Vector2(-83.495155, -54.36893)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nightbound2/ouchypad" unique_id=943092030]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="hitCooldown" type="Timer" parent="Nightbound2/ouchypad" unique_id=2039572421]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound2" unique_id=1432269200]
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="Nightbound2" unique_id=1710406693]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Nightbound3" parent="." unique_id=112230433 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
+z_index = 1
+position = Vector2(758.00006, 51)
+pathfindTarget = NodePath("../Player")
+
+[node name="ouchypad" type="Area2D" parent="Nightbound3" unique_id=1265788661 node_paths=PackedStringArray("player")]
+position = Vector2(-83.495155, -54.36893)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nightbound3/ouchypad" unique_id=774770147]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="hitCooldown" type="Timer" parent="Nightbound3/ouchypad" unique_id=1535937941]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound3" unique_id=1775204878]
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="Nightbound3" unique_id=338401022]
 wait_time = 0.2
 one_shot = true
 autostart = true
@@ -213,5 +272,10 @@ script = ExtResource("9_0tnpc")
 player = NodePath("../../Player")
 
 [connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
+[connection signal="timeout" from="Player/equippedWeapon/traumaPadUse" to="Player/equippedWeapon" method="_on_trauma_pad_use_timeout"]
 [connection signal="timeout" from="Nightbound/ouchypad/hitCooldown" to="Nightbound/ouchypad" method="_on_timer_timeout"]
 [connection signal="timeout" from="Nightbound/Timer" to="Nightbound" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound2/ouchypad/hitCooldown" to="Nightbound2/ouchypad" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound2/Timer" to="Nightbound2" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound3/ouchypad/hitCooldown" to="Nightbound3/ouchypad" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound3/Timer" to="Nightbound3" method="_on_timer_timeout"]
