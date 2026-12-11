@@ -6,7 +6,9 @@ func _ready() -> void:
 	print("Weapon node: ", eW)
 
 func _process(delta: float) -> void:
-	if eW.canShoot:
+	if eW.traumaPadInUse:
+		text = str("Using Trauma Pad... \n" + str(eW.equippedWeapon[5]))
+	elif eW.canShoot:
 		text = str(eW.equippedWeapon[2]) + "/" + str(eW.equippedWeapon[4]) + "\n" + str(eW.equippedWeapon[5])
 	else:
 		text = "Reloading... \n" + str(eW.equippedWeapon[5])

@@ -8,10 +8,12 @@ extends RayCast2D
 var isEquipped = true
 var bulletShooted = false
 var canShoot = true
+var traumaPadInUse = false
 # STAT ORDER IS DAMAGE, MAX MAGAZINE SIZE, BULLETS REMAINING IN MAGAZINE, MAX SPARE AMMO, CURRENT SPARE AMMO, WEAPON NAME
 #                 0            1                  2                 3                  4               5
 var TenMMPistol = [20, 12, 12, 48, 48, "DCS MD95 10mm Service Pistol"]
-var equippedWeapon = TenMMPistol
+var awp = [100, 5, 5, 20, 20, ".50 Caliber AWP"]
+var equippedWeapon = awp
 
 func _input(event):
 	# On left click, fire a bullet if the gun has one loaded, otherwise make a click
@@ -19,13 +21,17 @@ func _input(event):
 	if event.is_action_pressed("fire_gun") and canShoot and isEquipped:
 		if equippedWeapon[2] > 0:
 			bulletShooted = true
-			var soundChoice = randi_range(1, 3)
-			if soundChoice == 1:
-				$gunFire1.play()
-			elif soundChoice == 2:
-				$gunFire2.play()
-			else:
-				$gunFire3.play()
+			match equippedWeapon[5]:
+				"DCS MD95 10mm Service Pistol":
+					var soundChoice = randi_range(1, 3)
+					if soundChoice == 1:
+						$gunFire1.play()
+					elif soundChoice == 2:
+						$gunFire2.play()
+					else:
+						$gunFire3.play()
+				".50 Caliber AWP":
+					$sniperFire.play()
 			equippedWeapon[2] -= 1
 			print("Shot fired! You shot" + str(get_collider()))
 			_damage_target(get_collider(), equippedWeapon[0])
@@ -34,13 +40,25 @@ func _input(event):
 			print("Gun is empty; Reload!")
 	if event.is_action_pressed("reload_gun") and isEquipped:
 		if equippedWeapon[2] != equippedWeapon[1] and equippedWeapon[4] > 0 and canShoot:
+			match equippedWeapon[5]:
+				"DCS MD95 10mm Service Pistol":
+					$gunReload10mm.play()
+					$reloadTimer.wait_time = 2.3
+					$reloadTimer.start()
+				".50 Caliber AWP":
+					$sniperReload.play()
+					$reloadTimer.wait_time = 3.5
+					$reloadTimer.start()
 			canShoot = false
-			$gunReload.play()
-			$reloadTimer.start()
 			print("Reloading!")
 	if event.is_action_pressed("use_trauma_pad") and canShoot:
 		canShoot = false
+		traumaPadInUse = true
 		$traumaPadUse.start()
+	if event.is_action_pressed("equip_primary") and canShoot:
+		equippedWeapon = awp
+	if event.is_action_pressed("equip_secondary") and canShoot:
+		equippedWeapon = TenMMPistol
 
 func _process(delta: float) -> void:
 	# draws the bullets tracer. tbh this is held together with duct tape and prayers but we ball
@@ -59,12 +77,12 @@ func _process(delta: float) -> void:
 func _on_reload_timer_timeout() -> void:
 	# Once the reload timer expires, let the player shoot again. also update bullet counters
 	equippedWeapon[4] += equippedWeapon[2]
-	if equippedWeapon[4] < 12:
+	if equippedWeapon[4] < equippedWeapon[1]:
 		equippedWeapon[2] = equippedWeapon[4]
 		equippedWeapon[4] = 0
 	else:
-		equippedWeapon[2] = 12
-		equippedWeapon[4] -= 12
+		equippedWeapon[2] = equippedWeapon[1]
+		equippedWeapon[4] -= equippedWeapon[1]
 	canShoot = true
 
 func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
@@ -74,5 +92,7 @@ func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
 
 func _on_trauma_pad_use_timeout() -> void:
 	canShoot = true
-	player.currentHealth += 15
-	
+	traumaPadInUse = false
+	player.currentHealth += 10
+	$"../healthRegenTick".start()
+	$"../traumaPadDuration".start()

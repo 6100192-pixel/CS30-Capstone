@@ -15,11 +15,16 @@
 [ext_resource type="Script" uid="uid://mmu7864nbnp1" path="res://scripts/healthBar.gd" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://7bx3tq3uosvq" path="res://scripts/gunHandler.gd" id="10_37s47"]
 [ext_resource type="AudioStream" uid="uid://yjf0vwc4xoi8" path="res://assets/Item_handgun_fire1.wav.mp3" id="11_bt5mj"]
+[ext_resource type="AudioStream" uid="uid://bnwkkc4obaffy" path="res://assets/AWP Shoot Sound Effect CS_GO.mp3" id="12_bhx41"]
 [ext_resource type="AudioStream" uid="uid://c6awn0ebq8knp" path="res://assets/Item_handgun_fire2.wav.mp3" id="12_e1j6l"]
 [ext_resource type="AudioStream" uid="uid://5paa3d7wq4dj" path="res://assets/Item_handgun_fire3.wav.mp3" id="13_pl11u"]
+[ext_resource type="AudioStream" uid="uid://brhchbdogvqgr" path="res://assets/sniper pull out.mp3" id="13_qnb83"]
 [ext_resource type="AudioStream" uid="uid://dqgqunyhce1oa" path="res://assets/Item_handgun_rack.wav.mp3" id="14_bhx41"]
+[ext_resource type="AudioStream" uid="uid://bj662nylqcsam" path="res://assets/sniper reload.mp3" id="14_sww3w"]
 [ext_resource type="AudioStream" uid="uid://6yo1t2n1smgi" path="res://assets/Item_handgun_reload_onehand.wav.mp3" id="15_qnb83"]
+[ext_resource type="AudioStream" uid="uid://b3m1ih1d8ilpv" path="res://assets/Fart with reverb sound effect 4.mp3" id="16_bt5mj"]
 [ext_resource type="AudioStream" uid="uid://ctf8axmu8slo8" path="res://assets/item_handgun_empty.mp3" id="16_sww3w"]
+[ext_resource type="Script" uid="uid://bhbgw14nwe0cg" path="res://scenes/death_sound_player.gd" id="17_e1j6l"]
 [ext_resource type="Texture2D" uid="uid://c4a0qb1yckkys" path="res://assets/smallFlash.png" id="17_suyxu"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mljij"]
@@ -99,9 +104,10 @@ parameters/looping = true
 script = ExtResource("5_iywne")
 player = NodePath("../Player")
 
-[node name="Player" parent="." unique_id=1133249345 instance=ExtResource("1_uwrxv")]
+[node name="Player" parent="." unique_id=1133249345 node_paths=PackedStringArray("gunHandler") instance=ExtResource("1_uwrxv")]
 z_index = 1
 position = Vector2(1022, 329)
+gunHandler = NodePath("equippedWeapon")
 
 [node name="equippedWeapon" type="RayCast2D" parent="Player" unique_id=1803435760 node_paths=PackedStringArray("raycast", "tracer", "muzzleflash", "player")]
 target_position = Vector2(2000, 0)
@@ -123,11 +129,21 @@ volume_db = 8.0
 stream = ExtResource("13_pl11u")
 volume_db = 8.0
 
+[node name="sniperFire" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1066164176]
+stream = ExtResource("12_bhx41")
+
+[node name="sniperEquip" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1665748916]
+stream = ExtResource("13_qnb83")
+
+[node name="sniperReload" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1428687715]
+stream = ExtResource("14_sww3w")
+volume_db = 24.0
+
 [node name="gunEquip" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=221822265]
 stream = ExtResource("14_bhx41")
 volume_db = 8.0
 
-[node name="gunReload" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=2073574924]
+[node name="gunReload10mm" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=2073574924]
 stream = ExtResource("15_qnb83")
 volume_db = 8.0
 
@@ -154,6 +170,19 @@ position = Vector2(51, 2)
 rotation = -1.5707964
 scale = Vector2(0.339, 0.339)
 texture = ExtResource("17_suyxu")
+
+[node name="deathSoundPlayer" type="AudioStreamPlayer" parent="Player" unique_id=38835478 node_paths=PackedStringArray("player")]
+stream = ExtResource("16_bt5mj")
+volume_db = 11.108
+script = ExtResource("17_e1j6l")
+player = NodePath("..")
+
+[node name="healthRegenTick" type="Timer" parent="Player" unique_id=141020787]
+wait_time = 0.5
+
+[node name="traumaPadDuration" type="Timer" parent="Player" unique_id=942815756]
+wait_time = 10.0
+one_shot = true
 
 [node name="Nightbound" parent="." unique_id=623897614 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
 z_index = 1
@@ -273,6 +302,8 @@ player = NodePath("../../Player")
 
 [connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="Player/equippedWeapon/traumaPadUse" to="Player/equippedWeapon" method="_on_trauma_pad_use_timeout"]
+[connection signal="timeout" from="Player/healthRegenTick" to="Player" method="_on_health_regen_tick_timeout"]
+[connection signal="timeout" from="Player/traumaPadDuration" to="Player" method="_on_trauma_pad_duration_timeout"]
 [connection signal="timeout" from="Nightbound/ouchypad/hitCooldown" to="Nightbound/ouchypad" method="_on_timer_timeout"]
 [connection signal="timeout" from="Nightbound/Timer" to="Nightbound" method="_on_timer_timeout"]
 [connection signal="timeout" from="Nightbound2/ouchypad/hitCooldown" to="Nightbound2/ouchypad" method="_on_timer_timeout"]
