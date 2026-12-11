@@ -52,9 +52,8 @@ gravity = Vector3(0, 98, 0)
 [node name="Nightbound" type="CharacterBody2D" unique_id=623897614 node_paths=PackedStringArray("blood", "bigBlood", "progress_bar")]
 scale = Vector2(0.515, 0.515)
 script = ExtResource("1_xlarr")
-blood = NodePath("singlesplat")
-bigBlood = NodePath("deathsplat")
-progress_bar = NodePath("HealthBar")
+blood = NodePath("BloodDecal")
+progress_bar = NodePath("ProgressBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698500057]
 z_index = 9
@@ -70,12 +69,12 @@ self_modulate = Color(1, 1, 1, 0)
 position = Vector2(3.3950596e-07, -7.7669907)
 texture = ExtResource("3_j0sx4")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=2039468257]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2039468257]
 self_modulate = Color(1, 0, 0, 1)
-offset_left = -11.650436
-offset_top = 209.70876
-offset_right = 936.0157
-offset_bottom = 289.14276
+offset_left = -15.533981
+offset_top = 194.17476
+offset_right = 785.43695
+offset_bottom = 295.26855
 rotation = -1.5707964
 scale = Vector2(0.32, 0.32)
 offset_transform_enabled = true
