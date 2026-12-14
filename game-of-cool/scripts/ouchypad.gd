@@ -6,7 +6,7 @@ var canHit = true
 
 func _process(delta: float) -> void:
 	if overlaps_body(player) and canHit:
-		player.currentHealth -= randi_range(10, 20)
+		player.currentHealth -= randi_range(8, 15)
 		canHit = false
 		$hitCooldown.start()
 		if player.currentHealth > player.maxHealth:

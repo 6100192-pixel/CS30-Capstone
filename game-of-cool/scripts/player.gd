@@ -7,7 +7,7 @@ var currentHealth = maxHealth
 var healthPercentage = remap(currentHealth, 0, maxHealth, 0, 100)
 var isRegeneratingHealth = false
 var healthRegenAmount = 0.0
-const MAX_SPEED = 300.0
+const MAX_SPEED = 275.0
 const ACCEL = 40
 var speedMultiplier = 1.0
 
@@ -40,6 +40,8 @@ func _process(delta:float) -> void:
 		currentHealth = maxHealth
 	if gunHandler.traumaPadInUse:
 		speedMultiplier = 0.6
+	elif gunHandler.isReloading:
+		speedMultiplier = 0.7
 	else:
 		speedMultiplier = 1.0
 
