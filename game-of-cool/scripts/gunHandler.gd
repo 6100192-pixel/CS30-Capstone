@@ -9,13 +9,16 @@ var isEquipped = true
 var bulletShooted = false
 var canShoot = true
 var traumaPadInUse = false
+var bandageInUse = false
 var isReloading = false
 # STAT ORDER IS DAMAGE, MAX MAGAZINE SIZE, BULLETS REMAINING IN MAGAZINE, MAX SPARE AMMO, CURRENT SPARE AMMO, WEAPON NAME, RPM (IN DELAY PER SHOT),  IF THE WEAPON USES BIG MUZZLE FLASHES, IF THE WEAPON IS AUTOMATIC
-#                 0            1                  2                 3                  4               5                            6                              7                                        8
-var TenMMPistol = [20, 12, 12, 48, 48, 0.1, "DCS MD95 10mm Service Pistol", false, false]
+#                 0            1                           2                     3                  4               5                6                              7                                     8
+var TenMMPistol = [26, 12, 12, 48, 48, 0.1, "DCS MD95 10mm Service Pistol", false, false]
 var awp = [100, 5, 5, 20, 20, 1.1, ".50 Caliber AWP", true, false]
-var kso = [14, 30, 30, 150, 150, 0.16, "KSO Combat Submachine Gun", false, true]
-var equippedWeapon = kso
+var kso = [14, 30, 30, 150, 150, 0.12, "KSO Combat Submachine Gun", false, true]
+var at48 = [20, 25, 25, 125, 125, 0.15, "DAN-1 AT-48", false, true]
+var g18 = [5, 40, 40, 360, 360, 0.03, "Glock 18", false, true]
+var equippedWeapon = at48
 
 
 func _input(event):
@@ -26,7 +29,7 @@ func _input(event):
 		if event.is_action_pressed("fire_gun") and canShoot:
 			if equippedWeapon[2] > 0:
 				bulletShooted = true
-				match equippedWeapon[5]:
+				match equippedWeapon[6]:
 					"DCS MD95 10mm Service Pistol":
 						var soundChoice = randi_range(1, 3)
 						if soundChoice == 1:
@@ -58,8 +61,16 @@ func _input(event):
 					$reloadTimer.wait_time = 3.5
 					$reloadTimer.start()
 				"KSO Combat Submachine Gun":
-					$gunReload10mm.play()
-					$reloadTimer.wait_time = 2.5
+					$KSOReload.play()
+					$reloadTimer.wait_time = 1.9
+					$reloadTimer.start()
+				"DAN-1 AT-48":
+					$AT48Reload.play()
+					$reloadTimer.wait_time = 3
+					$reloadTimer.start()
+				"Glock 18":
+					$G18Reload.play()
+					$reloadTimer.wait_time = 1.8
 					$reloadTimer.start()
 			canShoot = false
 			isReloading = true
@@ -68,10 +79,14 @@ func _input(event):
 		canShoot = false
 		traumaPadInUse = true
 		$traumaPadUse.start()
+	if event.is_action_pressed("use_bandage") and canShoot:
+		canShoot = false
+		bandageInUse = true
+		$bandageUse.start()
 	if event.is_action_pressed("equip_primary") and canShoot:
-		equippedWeapon = kso
+		equippedWeapon = at48
 	if event.is_action_pressed("equip_secondary") and canShoot:
-		equippedWeapon = TenMMPistol
+		equippedWeapon = g18
 
 func _process(delta: float) -> void:
 	# contains code for firing automatic weapons.
@@ -79,9 +94,13 @@ func _process(delta: float) -> void:
 	if equippedWeapon[8] == true and Input.is_action_pressed("fire_gun") and canShoot:
 		if equippedWeapon[2] > 0:
 			bulletShooted = true
-			match equippedWeapon[5]:
+			match equippedWeapon[6]:
 				"KSO Combat Submachine Gun":
-					$sniperFire.play()
+					$KSOFire.play()
+				"DAN-1 AT-48":
+					$AT48Fire.play()
+				"Glock 18":
+					$G18Fire.play()
 			equippedWeapon[2] -= 1
 			print("Shot fired! You shot" + str(get_collider()))
 			_damage_target(get_collider(), equippedWeapon[0])
@@ -89,7 +108,6 @@ func _process(delta: float) -> void:
 			$rpmFireDelay.start()
 			canShoot = false
 		else:
-			$gunDryfire.play()
 			print("Gun is empty; Reload!")
 	tracer.clear_points()
 
@@ -136,3 +154,9 @@ func _on_trauma_pad_use_timeout() -> void:
 
 func _on_rpm_fire_delay_timeout() -> void:
 	canShoot = true
+
+
+func _on_bandage_use_timeout() -> void:
+	canShoot = true
+	bandageInUse = false
+	player.currentHealth += 40

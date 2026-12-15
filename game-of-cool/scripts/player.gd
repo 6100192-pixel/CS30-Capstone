@@ -40,6 +40,8 @@ func _process(delta:float) -> void:
 		currentHealth = maxHealth
 	if gunHandler.traumaPadInUse:
 		speedMultiplier = 0.6
+	if gunHandler.bandageInUse:
+		speedMultiplier = 0.65
 	elif gunHandler.isReloading:
 		speedMultiplier = 0.7
 	else:
