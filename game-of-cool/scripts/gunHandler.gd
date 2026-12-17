@@ -11,6 +11,7 @@ var canShoot = true
 var traumaPadInUse = false
 var bandageInUse = false
 var isReloading = false
+var critChance = 20
 # STAT ORDER IS DAMAGE, MAX MAGAZINE SIZE, BULLETS REMAINING IN MAGAZINE, MAX SPARE AMMO, CURRENT SPARE AMMO, WEAPON NAME, RPM (IN DELAY PER SHOT),  IF THE WEAPON USES BIG MUZZLE FLASHES, IF THE WEAPON IS AUTOMATIC
 #                 0            1                           2                     3                  4               5                6                              7                                     8
 var TenMMPistol = [26, 12, 12, 48, 48, 0.1, "DCS MD95 10mm Service Pistol", false, false]
@@ -84,7 +85,7 @@ func _input(event):
 		bandageInUse = true
 		$bandageUse.start()
 	if event.is_action_pressed("equip_primary") and canShoot:
-		equippedWeapon = at48
+		equippedWeapon = kso
 	if event.is_action_pressed("equip_secondary") and canShoot:
 		equippedWeapon = g18
 
@@ -141,7 +142,11 @@ func _on_reload_timer_timeout() -> void:
 
 func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
 	if "health" in target:
-		target.health -= dmg
+		if randi_range(0, 100) <= critChance:
+			target.health -= dmg * 1.5
+			$criticalHit.play()
+		else:
+			target.health -= dmg
 
 
 func _on_trauma_pad_use_timeout() -> void:

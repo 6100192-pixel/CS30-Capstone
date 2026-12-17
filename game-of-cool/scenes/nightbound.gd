@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var bigBlood: Node
 @export var progress_bar: ProgressBar
 @export var pathfindTarget: Node
+@export var bgm: Node
 
 const MOVEMENTSPEED = 13000
 var maxHealth = 50
@@ -12,6 +13,7 @@ var health = maxHealth
 var detectHealthChange = health
 var isDead = false
 var deathDuration = 0
+var spawnLocations = [Vector2(100, 100), Vector2(1050, 100), Vector2(100, 600), Vector2(1050, 600)]
 
 func _ready() -> void: # make enemy visible and target player to chase
 	visible = true
@@ -36,6 +38,7 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 	if detectHealthChange != health: # spawn blood effects on hit
 		detectHealthChange = health
 		blood.restart()
+		bgm.bgm_combat = 600
 	if health <= 0 and not isDead: # for running exactly once, when it runs out of health
 		isDead = true
 		$CollisionShape2D.disabled = true
@@ -51,7 +54,7 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 
 
 func _on_respawn_timer_timeout() -> void:
-	global_position = Vector2(100, 100)
+	global_position = spawnLocations[randi_range(0, 3)]
 	health = maxHealth
 	isDead = false
 	deathDuration = 0
