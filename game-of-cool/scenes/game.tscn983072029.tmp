@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://4uf18kitqhnm"]
+
+[ext_resource type="Texture2D" uid="uid://dv0rc1ocxfrmh" path="res://assets/gray bg.png" id="1_iywne"]
+[ext_resource type="PackedScene" uid="uid://ct4si5b6pgsrq" path="res://scenes/nightbound.tscn" id="1_trtic"]
+[ext_resource type="PackedScene" uid="uid://bjemun2ne6iaj" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://dhedhgv1us288" path="res://assets/background.png" id="2_gee14"]
+[ext_resource type="Script" uid="uid://bqwx640feojdx" path="res://scripts/healpad.gd" id="3_kvpfn"]
+[ext_resource type="Script" uid="uid://chpga71kgyv1g" path="res://scripts/camera_2d.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://bn1bdnoxcjuvm" path="res://assets/medicine.jpg" id="3_vtaks"]
+[ext_resource type="Script" uid="uid://lbnfs8rot81u" path="res://scripts/bgm.gd" id="5_iywne"]
+[ext_resource type="Script" uid="uid://c1u6akyynfwli" path="res://scripts/ouchypad.gd" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://gm75ahdrp7gr" path="res://scripts/ammoDisplay.gd" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://codlqwyuxfcu7" path="res://assets/Saira/Saira-VariableFont_wdth,wght.ttf" id="6_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://b3j2uc2doaikj" path="res://assets/Ed Sheeran - Shape of You (Lyrics) 4.mp3" id="7_37s47"]
+[ext_resource type="Script" uid="uid://mmu7864nbnp1" path="res://scripts/healthBar.gd" id="9_0tnpc"]
+[ext_resource type="Script" uid="uid://7bx3tq3uosvq" path="res://scripts/gunHandler.gd" id="10_37s47"]
+[ext_resource type="AudioStream" uid="uid://yjf0vwc4xoi8" path="res://assets/Item_handgun_fire1.wav.mp3" id="11_bt5mj"]
+[ext_resource type="AudioStream" uid="uid://c6awn0ebq8knp" path="res://assets/Item_handgun_fire2.wav.mp3" id="12_e1j6l"]
+[ext_resource type="AudioStream" uid="uid://5paa3d7wq4dj" path="res://assets/Item_handgun_fire3.wav.mp3" id="13_pl11u"]
+[ext_resource type="AudioStream" uid="uid://dqgqunyhce1oa" path="res://assets/Item_handgun_rack.wav.mp3" id="14_bhx41"]
+[ext_resource type="AudioStream" uid="uid://6yo1t2n1smgi" path="res://assets/Item_handgun_reload_onehand.wav.mp3" id="15_qnb83"]
+[ext_resource type="AudioStream" uid="uid://b3m1ih1d8ilpv" path="res://assets/Fart with reverb sound effect 4.mp3" id="16_bt5mj"]
+[ext_resource type="AudioStream" uid="uid://ctf8axmu8slo8" path="res://assets/item_handgun_empty.mp3" id="16_sww3w"]
+[ext_resource type="Script" uid="uid://bhbgw14nwe0cg" path="res://scenes/death_sound_player.gd" id="17_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://c4a0qb1yckkys" path="res://assets/smallFlash.png" id="17_suyxu"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mljij"]
+normal = Vector2(1, 0)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_37s47"]
+vertices = PackedVector2Array(745, 487.70313, 1140.2188, 147.10938, 1140.9766, 639, 745.8906, 639, 745.8672, 637.28906, 742.9375, 154.57813, 140.72656, 9, 416, 5.140625, 416, 9, 1141.8828, 9, 416, 153.45313, 416, 636.71094, 416, 488.28125, 416, 638.96875, 7.0078125, 638.02344, 7.9921875, 9)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(1, 0, 5), PackedInt32Array(6, 7, 8), PackedInt32Array(8, 9, 1, 5, 10), PackedInt32Array(0, 4, 11, 12), PackedInt32Array(11, 13, 14, 15), PackedInt32Array(12, 11, 15), PackedInt32Array(10, 12, 15, 6), PackedInt32Array(6, 8, 10)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2, -1, 1152, -1, 1150, 166, -2, 162), PackedVector2Array(1151, 648, 1, 646, 2, 479, 1147, 477), PackedVector2Array(1151, 649, 736, 649, 732, 3, 1150, 1), PackedVector2Array(426, -5, 426, 649, -3, 648, -2, 1)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hqvs"]
+size = Vector2(266, 268.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mljij"]
+size = Vector2(148, 104)
+
+[node name="Game" type="Node2D" unique_id=2094005643]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1892922169]
+z_index = -10
+scale = Vector2(2.574944, 1.4474273)
+texture = ExtResource("1_iywne")
+centered = false
+
+[node name="WorldBorders" type="StaticBody2D" parent="." unique_id=6621326]
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBorders" unique_id=111748910]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_mljij")
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBorders" unique_id=287428641]
+shape = SubResource("WorldBoundaryShape2D_mljij")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBorders" unique_id=665247126]
+position = Vector2(1152, 648)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_mljij")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBorders" unique_id=1270466025]
+position = Vector2(1152, 648)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_mljij")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="WorldBorders" unique_id=1325485297]
+navigation_polygon = SubResource("NavigationPolygon_37s47")
+
+[node name="LevelGeometry" type="StaticBody2D" parent="." unique_id=1288971853]
+
+[node name="wall" type="CollisionShape2D" parent="LevelGeometry" unique_id=169685182]
+position = Vector2(582, 325)
+shape = SubResource("RectangleShape2D_0hqvs")
+
+[node name="Sprite2D" type="Sprite2D" parent="LevelGeometry/wall" unique_id=128848469]
+position = Vector2(-0.49997973, -0.5000191)
+scale = Vector2(0.36376026, 0.6480582)
+texture = ExtResource("2_gee14")
+
+[node name="healpad" type="Area2D" parent="LevelGeometry" unique_id=1397710171 node_paths=PackedStringArray("player")]
+position = Vector2(174, 81)
+script = ExtResource("3_kvpfn")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelGeometry/healpad" unique_id=1080970691]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="Sprite2D" type="Sprite2D" parent="LevelGeometry/healpad/CollisionShape2D" unique_id=245357007]
+position = Vector2(-0.7499957, 0.25)
+scale = Vector2(0.22050148, 0.23340708)
+texture = ExtResource("3_vtaks")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=825431690 node_paths=PackedStringArray("player")]
+stream = ExtResource("7_37s47")
+volume_db = -10.0
+pitch_scale = 0.7
+parameters/looping = true
+script = ExtResource("5_iywne")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1133249345 instance=ExtResource("1_uwrxv")]
+z_index = 1
+position = Vector2(1022, 329)
+
+[node name="equippedWeapon" type="RayCast2D" parent="Player" unique_id=1803435760 node_paths=PackedStringArray("raycast", "tracer", "muzzleflash", "player")]
+target_position = Vector2(2000, 0)
+script = ExtResource("10_37s47")
+raycast = NodePath(".")
+tracer = NodePath("render")
+muzzleflash = NodePath("muzzleFlash")
+player = NodePath("..")
+
+[node name="gunFire1" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=310712686]
+stream = ExtResource("11_bt5mj")
+volume_db = 8.0
+
+[node name="gunFire2" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1861955056]
+stream = ExtResource("12_e1j6l")
+volume_db = 8.0
+
+[node name="gunFire3" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=434694893]
+stream = ExtResource("13_pl11u")
+volume_db = 8.0
+
+[node name="gunEquip" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=221822265]
+stream = ExtResource("14_bhx41")
+volume_db = 8.0
+
+[node name="gunReload" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=2073574924]
+stream = ExtResource("15_qnb83")
+volume_db = 8.0
+
+[node name="gunDryfire" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=464766414]
+stream = ExtResource("16_sww3w")
+volume_db = 15.0
+
+[node name="render" type="Line2D" parent="Player/equippedWeapon" unique_id=1326481255]
+points = PackedVector2Array(40, 1, 0, 0)
+width = 4.0
+default_color = Color(1, 1, 0, 0.60784316)
+
+[node name="reloadTimer" type="Timer" parent="Player/equippedWeapon" unique_id=463036058]
+wait_time = 2.3
+one_shot = true
+
+[node name="traumaPadUse" type="Timer" parent="Player/equippedWeapon" unique_id=1931735883]
+wait_time = 0.8
+one_shot = true
+
+[node name="muzzleFlash" type="Sprite2D" parent="Player/equippedWeapon" unique_id=1064429564]
+self_modulate = Color(1, 1, 1, 0.7607843)
+position = Vector2(51, 2)
+rotation = -1.5707964
+scale = Vector2(0.339, 0.339)
+texture = ExtResource("17_suyxu")
+
+[node name="deathSoundPlayer" type="AudioStreamPlayer" parent="Player" unique_id=38835478 node_paths=PackedStringArray("player")]
+stream = ExtResource("16_bt5mj")
+volume_db = 11.108
+script = ExtResource("17_e1j6l")
+player = NodePath("..")
+
+[node name="Nightbound" parent="." unique_id=623897614 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
+z_index = 1
+position = Vector2(573, 107)
+pathfindTarget = NodePath("../Player")
+
+[node name="ouchypad" type="Area2D" parent="Nightbound" unique_id=1229315917 node_paths=PackedStringArray("player")]
+position = Vector2(-83.495155, -54.36893)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nightbound/ouchypad" unique_id=1064979117]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="hitCooldown" type="Timer" parent="Nightbound/ouchypad" unique_id=159110089]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound" unique_id=973157827]
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="Nightbound" unique_id=597715289]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Nightbound2" parent="." unique_id=2084260878 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
+z_index = 1
+position = Vector2(356.00003, 51)
+pathfindTarget = NodePath("../Player")
+
+[node name="ouchypad" type="Area2D" parent="Nightbound2" unique_id=441587497 node_paths=PackedStringArray("player")]
+position = Vector2(-83.495155, -54.36893)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nightbound2/ouchypad" unique_id=943092030]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="hitCooldown" type="Timer" parent="Nightbound2/ouchypad" unique_id=2039572421]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound2" unique_id=1432269200]
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="Nightbound2" unique_id=1710406693]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Nightbound3" parent="." unique_id=112230433 node_paths=PackedStringArray("pathfindTarget") instance=ExtResource("1_trtic")]
+z_index = 1
+position = Vector2(758.00006, 51)
+pathfindTarget = NodePath("../Player")
+
+[node name="ouchypad" type="Area2D" parent="Nightbound3" unique_id=1265788661 node_paths=PackedStringArray("player")]
+position = Vector2(-83.495155, -54.36893)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nightbound3/ouchypad" unique_id=774770147]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="hitCooldown" type="Timer" parent="Nightbound3/ouchypad" unique_id=1535937941]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Nightbound3" unique_id=1775204878]
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="Nightbound3" unique_id=338401022]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1015321649 node_paths=PackedStringArray("player")]
+position = Vector2(581, 325)
+scale = Vector2(0.5, 0.5)
+zoom = Vector2(1.6, 1.6)
+position_smoothing_enabled = true
+position_smoothing_speed = 30.0
+script = ExtResource("3_lnu2h")
+player = NodePath("../Player")
+
+[node name="GunGUI" type="Label" parent="Camera2D" unique_id=1557935395]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(200, 200)
+offset_left = -1114.0
+offset_top = 452.0
+offset_right = -914.0
+offset_bottom = 609.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_font_sizes/font_size = 48
+text = "(bullets)/(spare bullets)
+(equipped weapon)"
+script = ExtResource("6_p57ef")
+metadata/_edit_use_anchors_ = true
+
+[node name="ProgressBar" type="ProgressBar" parent="Camera2D" unique_id=1064928492 node_paths=PackedStringArray("player")]
+self_modulate = Color(0, 1, 0, 1)
+offset_left = -342.0
+offset_top = 486.0
+offset_right = 350.0
+offset_bottom = 538.0
+step = 0.0
+rounded = true
+script = ExtResource("9_0tnpc")
+player = NodePath("../../Player")
+
+[connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
+[connection signal="timeout" from="Player/equippedWeapon/traumaPadUse" to="Player/equippedWeapon" method="_on_trauma_pad_use_timeout"]
+[connection signal="timeout" from="Nightbound/ouchypad/hitCooldown" to="Nightbound/ouchypad" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound/Timer" to="Nightbound" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound2/ouchypad/hitCooldown" to="Nightbound2/ouchypad" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound2/Timer" to="Nightbound2" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound3/ouchypad/hitCooldown" to="Nightbound3/ouchypad" method="_on_timer_timeout"]
+[connection signal="timeout" from="Nightbound3/Timer" to="Nightbound3" method="_on_timer_timeout"]
