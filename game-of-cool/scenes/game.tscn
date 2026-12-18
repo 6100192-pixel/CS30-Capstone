@@ -41,6 +41,18 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(1, 0, 1147, 0, 1151, 64
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mljij"]
 size = Vector2(148, 104)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tnrqc"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
+
 [node name="Game" type="Node2D" unique_id=2094005643]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1892922169]
@@ -68,8 +80,53 @@ position = Vector2(1152, 648)
 rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_mljij")
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="WorldBorders" unique_id=1325485297]
-navigation_polygon = SubResource("NavigationPolygon_37s47")
+[node name="LevelGeometry" type="StaticBody2D" parent="." unique_id=1288971853]
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="LevelGeometry" unique_id=1881356937]
+position = Vector2(581, 327)
+radius = 196.26
+vertices = PackedVector2Array(-133, -137, 129, -135, 133, 131, -129, 129)
+affect_navigation_mesh = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="LevelGeometry" unique_id=552855392]
+navigation_polygon = SubResource("NavigationPolygon_gjp5x")
+
+[node name="wall" type="CollisionShape2D" parent="LevelGeometry" unique_id=169685182]
+position = Vector2(582, 325)
+shape = SubResource("RectangleShape2D_0hqvs")
+
+[node name="Sprite2D" type="Sprite2D" parent="LevelGeometry/wall" unique_id=128848469]
+position = Vector2(-0.49997973, -0.5000191)
+scale = Vector2(0.36376026, 0.6480582)
+texture = ExtResource("2_gee14")
+
+[node name="healpad" type="Area2D" parent="LevelGeometry" unique_id=1397710171 node_paths=PackedStringArray("player")]
+position = Vector2(174, 81)
+script = ExtResource("3_kvpfn")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelGeometry/healpad" unique_id=1080970691]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="Sprite2D" type="Sprite2D" parent="LevelGeometry/healpad/CollisionShape2D" unique_id=245357007]
+position = Vector2(-0.7499957, 0.25)
+scale = Vector2(0.22050148, 0.23340708)
+texture = ExtResource("3_vtaks")
+
+[node name="ouchypad" type="Area2D" parent="LevelGeometry" unique_id=584252739 node_paths=PackedStringArray("player")]
+position = Vector2(178, 453)
+script = ExtResource("5_kvuet")
+player = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelGeometry/ouchypad" unique_id=1758820480]
+position = Vector2(64, 42)
+shape = SubResource("RectangleShape2D_mljij")
+
+[node name="Sprite2D" type="Sprite2D" parent="LevelGeometry/ouchypad/CollisionShape2D" unique_id=799619608]
+position = Vector2(0.5, -1.4999905)
+scale = Vector2(0.20189701, 0.25362316)
+texture = ExtResource("6_trtic")
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=825431690 node_paths=PackedStringArray("player")]
 stream = ExtResource("5_qouja")
@@ -231,7 +288,6 @@ one_shot = true
 debug_enabled = true
 
 [node name="Timer" type="Timer" parent="Nightbound" unique_id=597715289]
-wait_time = 0.2
 one_shot = true
 autostart = true
 
@@ -327,6 +383,15 @@ step = 0.0
 rounded = true
 script = ExtResource("9_0tnpc")
 player = NodePath("../../Player")
+
+[node name="kablaw" type="GPUParticles2D" parent="." unique_id=1384201573]
+modulate = Color(0, 1, 0, 0.050980393)
+amount = 100
+texture = ExtResource("23_bt5mj")
+explosiveness = 1.0
+collision_base_size = 0.0
+trail_lifetime = 5.1
+process_material = SubResource("ParticleProcessMaterial_tnrqc")
 
 [connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="Player/equippedWeapon/traumaPadUse" to="Player/equippedWeapon" method="_on_trauma_pad_use_timeout"]

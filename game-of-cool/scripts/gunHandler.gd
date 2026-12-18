@@ -140,7 +140,7 @@ func _on_reload_timer_timeout() -> void:
 	canShoot = true
 	isReloading = false
 
-func _damage_target(target, dmg): # DAMAGE THE THINGS YOU SHOOT!!! VIOLENCE!!!
+func _damage_target(target, damage):
 	if "health" in target:
 		if randi_range(0, 100) <= critChance:
 			target.health -= dmg * 1.5
