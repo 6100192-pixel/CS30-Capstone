@@ -11,6 +11,10 @@ const MAX_SPEED = 275.0
 const ACCEL = 40
 var speedMultiplier = 1.0
 
+var cash = 0
+var valuables = 0
+var requisition = 0
+
 
 func _physics_process(delta: float) -> void:
 	# Handles movement on the X and Y, rotates player towards the cursor, and plays the animations when moving

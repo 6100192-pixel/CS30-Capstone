@@ -11,15 +11,22 @@ var canShoot = true
 var traumaPadInUse = false
 var bandageInUse = false
 var isReloading = false
-var critChance = 20
+var primaryIndex = 0
+var secondaryIndex = 1
+
 # STAT ORDER IS DAMAGE, MAX MAGAZINE SIZE, BULLETS REMAINING IN MAGAZINE, MAX SPARE AMMO, CURRENT SPARE AMMO, WEAPON NAME, RPM (IN DELAY PER SHOT),  IF THE WEAPON USES BIG MUZZLE FLASHES, IF THE WEAPON IS AUTOMATIC
 #                 0            1                           2                     3                  4               5                6                              7                                     8
-var TenMMPistol = [26, 12, 12, 48, 48, 0.1, "DCS MD95 10mm Service Pistol", false, false]
-var awp = [100, 5, 5, 20, 20, 1.1, ".50 Caliber AWP", true, false]
-var kso = [14, 30, 30, 150, 150, 0.12, "KSO Combat Submachine Gun", false, true]
-var at48 = [20, 25, 25, 125, 125, 0.15, "DAN-1 AT-48", false, true]
-var g18 = [5, 40, 40, 360, 360, 0.03, "Glock 18", false, true]
-var equippedWeapon = at48
+var weaponArray = [
+	[17, 20, 20, 120, 120, 0.1, "H&K Universal Machine Pistol-45", false, true],
+	[25, 12, 12, 48, 48, 0.1, "DCS MD95 10mm Service Pistol", false, false], # 10MM Pistol
+	[100, 5, 5, 20, 20, 1.1, ".50 Caliber AWP", true, false], # AWP
+	[14, 30, 30, 150, 150, 0.12, "KSO Combat Submachine Gun", false, true], # KSO SMG
+	[20, 25, 25, 125, 125, 0.15, "DAN-1 AT-48", false, true], # AT-48
+	[5, 40, 40, 360, 360, 0.03, "Glock 18", false, true] # Glock 18
+]
+
+var critChance = 5
+var equippedWeapon = weaponArray[primaryIndex]
 
 
 func _input(event):
@@ -73,6 +80,10 @@ func _input(event):
 					$G18Reload.play()
 					$reloadTimer.wait_time = 1.8
 					$reloadTimer.start()
+				"H&K Universal Machine Pistol-45":
+					$umpReload.play()
+					$reloadTimer.wait_time = 2.5
+					$reloadTimer.start()
 			canShoot = false
 			isReloading = true
 			print("Reloading!")
@@ -85,9 +96,9 @@ func _input(event):
 		bandageInUse = true
 		$bandageUse.start()
 	if event.is_action_pressed("equip_primary") and canShoot:
-		equippedWeapon = kso
+		equippedWeapon = weaponArray[primaryIndex]
 	if event.is_action_pressed("equip_secondary") and canShoot:
-		equippedWeapon = g18
+		equippedWeapon = weaponArray[secondaryIndex]
 
 func _process(delta: float) -> void:
 	# contains code for firing automatic weapons.
@@ -102,6 +113,8 @@ func _process(delta: float) -> void:
 					$AT48Fire.play()
 				"Glock 18":
 					$G18Fire.play()
+				"H&K Universal Machine Pistol-45":
+					$umpFire.play()
 			equippedWeapon[2] -= 1
 			print("Shot fired! You shot" + str(get_collider()))
 			_damage_target(get_collider(), equippedWeapon[0])

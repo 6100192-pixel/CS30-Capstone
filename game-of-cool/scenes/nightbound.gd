@@ -1,17 +1,20 @@
 extends CharacterBody2D
 
 # global variables
+@export var player: Node
 @export var blood: Node
 @export var bigBlood: Node
 @export var progress_bar: ProgressBar
 @export var pathfindTarget: Node
 @export var bgm: Node
+@export var wave: Node
+
 
 const MOVEMENTSPEED = 13000
 var maxHealth = 50
 var health = maxHealth
 var detectHealthChange = health
-var isDead = false
+var isDead = true
 var deathDuration = 0
 var spawnLocations = [Vector2(100, 100), Vector2(1050, 100), Vector2(100, 600), Vector2(1050, 600)]
 
@@ -19,6 +22,10 @@ func _ready() -> void: # make enemy visible and target player to chase
 	visible = true
 	$NavigationAgent2D.target_position = pathfindTarget.global_position
 	$HealthBar.max_value = maxHealth
+	$CollisionShape2D.disabled = true
+	$AnimatedSprite2D.modulate.a = 0.0
+	$HealthBar.modulate.a = 0.0
+	$respawnTimer.start()
 
 func _physics_process(delta: float) -> void: # get direction of next pathfind point and walk to it
 	if not $NavigationAgent2D.is_target_reached() and not isDead:
@@ -41,9 +48,13 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 		bgm.bgm_combat = 600
 	if health <= 0 and not isDead: # for running exactly once, when it runs out of health
 		isDead = true
-		$CollisionShape2D.disabled = true
 		bigBlood.restart()
+		$CollisionShape2D.disabled = true
+		player.cash += 25
+		player.requisition += 10
 		$respawnTimer.start()
+		wave.currentlyAlive -= 1
+		wave.killsUntilEnd -= 1
 	if isDead: # for things that need to run perpetually when the nightbound is dead, mostly visual
 		$ouchypad.canHit = false
 		deathDuration += 1
@@ -54,6 +65,14 @@ func _process(delta: float) -> void: # handle rotation and visual effects
 
 
 func _on_respawn_timer_timeout() -> void:
+	if wave.allowSpawning:
+		wave.currentlyAlive += 1
+		respawn()
+	else:
+		$respawnTimer.start()
+	
+func respawn() -> void:
+	wave.currentlyAlive += 1
 	global_position = spawnLocations[randi_range(0, 3)]
 	health = maxHealth
 	isDead = false

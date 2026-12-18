@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://yjf0vwc4xoi8" path="res://assets/Item_handgun_fire1.wav.mp3" id="11_bt5mj"]
 [ext_resource type="AudioStream" uid="uid://bnwkkc4obaffy" path="res://assets/AWP Shoot Sound Effect CS_GO.mp3" id="12_bhx41"]
 [ext_resource type="AudioStream" uid="uid://c6awn0ebq8knp" path="res://assets/Item_handgun_fire2.wav.mp3" id="12_e1j6l"]
+[ext_resource type="AudioStream" uid="uid://cn8sjtg3isbaf" path="res://assets/umpFire.mp3" id="12_qouja"]
 [ext_resource type="AudioStream" uid="uid://iyuujihjb7gf" path="res://assets/KSOFire.mp3" id="12_sww3w"]
 [ext_resource type="AudioStream" uid="uid://5paa3d7wq4dj" path="res://assets/Item_handgun_fire3.wav.mp3" id="13_pl11u"]
 [ext_resource type="AudioStream" uid="uid://brhchbdogvqgr" path="res://assets/sniper pull out.mp3" id="13_qnb83"]
@@ -28,7 +29,10 @@
 [ext_resource type="AudioStream" uid="uid://b17hof5qdnfuo" path="res://assets/KSOReload.mp3" id="18_suyxu"]
 [ext_resource type="Texture2D" uid="uid://csqd66enmkfg6" path="res://assets/largeFlash.png" id="19_qnb83"]
 [ext_resource type="AudioStream" uid="uid://bi7e6bvw6lnko" path="res://assets/bhit_helmet-1.mp3" id="19_suyxu"]
+[ext_resource type="AudioStream" uid="uid://ccvqo633xfxmv" path="res://assets/umpReload.mp3" id="19_wljb1"]
 [ext_resource type="AudioStream" uid="uid://c3qd1eg128yex" path="res://assets/AT48Reload.mp3" id="20_wljb1"]
+[ext_resource type="Script" uid="uid://ddcklv6rxe5rj" path="res://scenes/wave_handler.gd" id="32_wljb1"]
+[ext_resource type="Script" uid="uid://cprsdhnjruqei" path="res://scenes/money_gui.gd" id="33_v2yb1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mljij"]
 normal = Vector2(1, 0)
@@ -120,6 +124,11 @@ stream = ExtResource("11_bt5mj")
 pitch_scale = 1.5
 max_polyphony = 2
 
+[node name="umpFire" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=897524833]
+stream = ExtResource("12_qouja")
+volume_db = 4.0
+max_polyphony = 3
+
 [node name="sniperEquip" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1665748916]
 stream = ExtResource("13_qnb83")
 
@@ -148,6 +157,10 @@ pitch_scale = 0.85
 stream = ExtResource("15_qnb83")
 volume_db = 5.832
 pitch_scale = 1.5
+
+[node name="umpReload" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=1061576449]
+stream = ExtResource("19_wljb1")
+volume_db = 8.0
 
 [node name="gunDryfire" type="AudioStreamPlayer2D" parent="Player/equippedWeapon" unique_id=464766414]
 stream = ExtResource("16_sww3w")
@@ -206,11 +219,13 @@ wait_time = 0.5
 wait_time = 10.0
 one_shot = true
 
-[node name="Nightbound" parent="." unique_id=623897614 node_paths=PackedStringArray("pathfindTarget", "bgm") instance=ExtResource("1_trtic")]
+[node name="Nightbound" parent="." unique_id=623897614 node_paths=PackedStringArray("player", "pathfindTarget", "bgm", "wave") instance=ExtResource("1_trtic")]
 z_index = 1
 position = Vector2(573, 107)
+player = NodePath("../Player")
 pathfindTarget = NodePath("../Player")
 bgm = NodePath("../BGM")
+wave = NodePath("../Camera2D/WaveHandler")
 
 [node name="ouchypad" type="Area2D" parent="Nightbound" unique_id=1229315917 node_paths=PackedStringArray("player", "bgm")]
 position = Vector2(-83.495155, -54.36893)
@@ -235,11 +250,13 @@ wait_time = 0.2
 one_shot = true
 autostart = true
 
-[node name="Nightbound2" parent="." unique_id=2084260878 node_paths=PackedStringArray("pathfindTarget", "bgm") instance=ExtResource("1_trtic")]
+[node name="Nightbound2" parent="." unique_id=2084260878 node_paths=PackedStringArray("player", "pathfindTarget", "bgm", "wave") instance=ExtResource("1_trtic")]
 z_index = 1
 position = Vector2(356.00003, 51)
+player = NodePath("../Player")
 pathfindTarget = NodePath("../Player")
 bgm = NodePath("../BGM")
+wave = NodePath("../Camera2D/WaveHandler")
 
 [node name="ouchypad" type="Area2D" parent="Nightbound2" unique_id=441587497 node_paths=PackedStringArray("player", "bgm")]
 position = Vector2(-83.495155, -54.36893)
@@ -264,11 +281,13 @@ wait_time = 0.2
 one_shot = true
 autostart = true
 
-[node name="Nightbound3" parent="." unique_id=112230433 node_paths=PackedStringArray("pathfindTarget", "bgm") instance=ExtResource("1_trtic")]
+[node name="Nightbound3" parent="." unique_id=112230433 node_paths=PackedStringArray("player", "pathfindTarget", "bgm", "wave") instance=ExtResource("1_trtic")]
 z_index = 1
 position = Vector2(758.00006, 51)
+player = NodePath("../Player")
 pathfindTarget = NodePath("../Player")
 bgm = NodePath("../BGM")
+wave = NodePath("../Camera2D/WaveHandler")
 
 [node name="ouchypad" type="Area2D" parent="Nightbound3" unique_id=1265788661 node_paths=PackedStringArray("player", "bgm")]
 position = Vector2(-83.495155, -54.36893)
@@ -328,6 +347,35 @@ rounded = true
 script = ExtResource("9_0tnpc")
 player = NodePath("../../Player")
 
+[node name="WaveHandler" type="Label" parent="Camera2D" unique_id=1944906417 node_paths=PackedStringArray("bgm", "player")]
+offset_left = 448.0
+offset_top = 466.0
+offset_right = 1073.0
+offset_bottom = 590.0
+theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_font_sizes/font_size = 48
+text = "currentlyalive/killsuntilend"
+script = ExtResource("32_wljb1")
+bgm = NodePath("../../BGM")
+player = NodePath("../../Player")
+
+[node name="wavePeaceTimer" type="Timer" parent="Camera2D/WaveHandler" unique_id=2100649095]
+wait_time = 20.0
+one_shot = true
+
+[node name="MoneyGUI" type="Label" parent="Camera2D" unique_id=175956005 node_paths=PackedStringArray("player")]
+offset_left = -1088.0
+offset_top = -594.0
+offset_right = -826.0
+offset_bottom = -408.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Cash: {cash}
+Valuables: {vals}
+Requisition: {req}"
+script = ExtResource("33_v2yb1")
+player = NodePath("../../Player")
+
 [connection signal="timeout" from="Player/equippedWeapon/reloadTimer" to="Player/equippedWeapon" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="Player/equippedWeapon/traumaPadUse" to="Player/equippedWeapon" method="_on_trauma_pad_use_timeout"]
 [connection signal="timeout" from="Player/equippedWeapon/bandageUse" to="Player/equippedWeapon" method="_on_bandage_use_timeout"]
@@ -340,3 +388,4 @@ player = NodePath("../../Player")
 [connection signal="timeout" from="Nightbound2/Timer" to="Nightbound2" method="_on_timer_timeout"]
 [connection signal="timeout" from="Nightbound3/ouchypad/hitCooldown" to="Nightbound3/ouchypad" method="_on_timer_timeout"]
 [connection signal="timeout" from="Nightbound3/Timer" to="Nightbound3" method="_on_timer_timeout"]
+[connection signal="timeout" from="Camera2D/WaveHandler/wavePeaceTimer" to="Camera2D/WaveHandler" method="_on_wave_peace_timer_timeout"]
